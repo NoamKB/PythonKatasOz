@@ -18,12 +18,26 @@ def longest_common_prefix(left, right):
     Example:
         longest_common_prefix("interspecies", "interstellar") -> "inters"
     """
-    res = ""
-    for l, r in zip(list(left), list(right)):
+
+    """
+    # pythonic way:
+    # res = ""
+    for l, r in zip(left, right):
         if l != r:
             break
+        
+        res += l
+
+    return res
+    """
+
+    res = ''
+
+    for i in range(min(len(left), len(right))):
+        if left[i] == right[i]:
+            res += left[i]
         else:
-            res += l
+            return res
     return res
 
 
